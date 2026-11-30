@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "comfyui": {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "C:\\EasyColab-Video-Core\\mcp\\start-mcp.cmd"
+      ]
+    }
+  }
+}

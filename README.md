@@ -1,6 +1,6 @@
 # EasyColab 视频生成核心包
 
-**[下载 Windows 安装包 ZIP（约 15 MB）](https://github.com/xjh123abc/easycolab-video-core/raw/3756027e07ed5a2fcc5bd4bfde8e64d4a5d61a79/downloads/EasyColab-Video-Core-20261130.zip)** · [发布页](https://github.com/xjh123abc/easycolab-video-core/releases/tag/v2026.11.30) · [SHA-256 校验文件](https://github.com/xjh123abc/easycolab-video-core/raw/3756027e07ed5a2fcc5bd4bfde8e64d4a5d61a79/downloads/EasyColab-Video-Core-20261130.zip.sha256)
+**[下载最新版 Windows 安装包 ZIP](https://github.com/xjh123abc/easycolab-video-core/raw/main/downloads/EasyColab-Video-Core-20261130.zip)** · [首版发布记录](https://github.com/xjh123abc/easycolab-video-core/releases/tag/v2026.11.30) · [SHA-256 校验文件](https://github.com/xjh123abc/easycolab-video-core/raw/main/downloads/EasyColab-Video-Core-20261130.zip.sha256)
 
 **第一次用，按这个顺序双击文件。** `01 安装` → `05 做个样片` → `04 连云显卡` → `02 开本地画布`
 
@@ -71,6 +71,13 @@
 也可以在 02 的连接页点 **「打开 D 盘中文出片目录」**。这个按钮会打开实际的保存位置，电脑只有 C 盘时也能用。
 
 全部任务跑完、视频已保存后，双击 **`03-protection-center.cmd`**。想关掉这个账号名下的全部实例，再点 **「一键释放全部实例并停止保活」**。最后点 **「立即刷新」**，确认在线 **0 张**、扣费 **0**。关浏览器后，云显卡仍可能在线。
+
+## 进阶。导入 YZ 工作流，或者用 MCP 控制画布
+
+这两项都放进了新版 ZIP。先按第 3 步连好本地画布，再按你想做的事走。
+
+- **想用 YZ 工作流。** 在解压目录打开 **workflows → yz**，把原版或水墨 10 秒版的 JSON 拖进 02 打开的画布。[查看 YZ 工作流、示例素材和准备步骤](workflows/yz/README.md)
+- **想让支持 MCP 的客户端操作画布。** 先开 02，再按 mcp 目录里的说明，把随包的 comfy-pilot Server 加到客户端。连好后，先让助手读取当前画布上的节点，确认它操作的是这张画布。[查看 MCP Server 的接法](mcp/README.md)
 
 ## 卡住时先看这几项
 
