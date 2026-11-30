@@ -1,0 +1,11 @@
+/.venv/
+/.venv-path
+/data/
+__pycache__/
+*.py[cod]
+*.log
+/.env
+/.env.*
+/client/本地中转桥/配置文件.json
+/client/本地中转桥/缓存目录/
+/client/本地中转桥/运行日志/

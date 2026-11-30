@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>织帧工作台</title>
+  <link rel="stylesheet" href="/_studio/studio.css">
+  <script type="module" src="/_studio/studio.js"></script>
+  <script type="module" src="/_studio/login.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3.5 6.5 12 2.5l8.5 4v11L12 21.5l-8.5-4zM3.5 6.5 12 11l8.5-4.5M12 11v10.5"/><path d="m8 4.4 8.4 4.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .6-10A6 6 0 0 1 19 9a4.5 4.5 0 0 1-.5 9H7Z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.5 7-9V5l-7-3-7 3v8c0 5.5 7 9 7 9Z"/><path d="m9 12 2 2 4-5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M7 8h10v3a5 5 0 0 1-10 0V8Zm5 8v5"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m18 16 3 2-3 2Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.5 6.8M20 4v7h-7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+    <symbol id="i-node" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="2"/><rect x="15" y="15" width="6" height="6" rx="2"/><path d="M6 9v5a4 4 0 0 0 4 4h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m6 0v5H5V8h5"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="brand"><span class="mark"><svg><use href="#i-logo"/></svg></span><div><strong>织帧</strong><small>视频工作台</small></div></div>
+    <div class="top-divider"></div>
+    <div class="location"><svg><use href="#i-node"/></svg><span>ComfyUI 画布</span></div>
+    <div class="top-actions">
+      <button id="open-account" class="connection account-trigger" type="button" aria-label="Google Colab 账号" aria-haspopup="dialog" aria-controls="account-dialog" title="Google Colab 账号"><svg aria-hidden="true"><use href="#i-account"/></svg><span id="account-trigger-label" class="account-trigger-label">Google 登录</span></button>
+      <button id="open-compute" class="connection" type="button"><span class="dot"></span><span id="top-state">云端未连接</span><svg><use href="#i-chevron"/></svg></button>
+      <button id="run-workflow" class="button run" type="button" disabled><svg><use href="#i-play"/></svg>运行工作流</button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="workarea" aria-label="ComfyUI 工作区">
+      <div class="canvas-bar">
+        <div class="document"><svg><use href="#i-node"/></svg><span id="document-title">工作流画布</span></div>
+        <div class="canvas-actions">
+          <input id="workflow-file" type="file" accept=".json,application/json" hidden>
+          <button id="open-workflow" class="button quiet" type="button"><svg><use href="#i-upload"/></svg>导入工作流</button>
+          <button id="focus-mode" class="icon-button" type="button" aria-label="最大化画布" aria-pressed="false" title="最大化画布"><svg><use href="#i-focus"/></svg></button>
+        </div>
+      </div>
+      <div class="canvas">
+        <div id="canvas-start" class="canvas-start">
+          <span class="node-emblem"><svg><use href="#i-node"/></svg></span>
+          <h1 id="canvas-title">连接云端算力</h1>
+          <p id="canvas-help">连接后，在本机 ComfyUI 画布里添加节点、连线和运行工作流。</p>
+          <button id="connect-canvas" class="button" type="button">连接已有云端<svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <iframe id="comfy-canvas" title="原生 ComfyUI 节点画布" hidden></iframe>
+        <div id="canvas-error" class="canvas-error" hidden role="status"></div>
+      </div>
+    </section>
+    <aside class="rail" aria-label="侧栏工具">
+      <nav aria-label="工具">
+        <button class="tab" data-tool="compute" type="button" aria-pressed="true"><svg><use href="#i-chip"/></svg>算力</button>
+        <button class="tab" data-tool="protection" type="button" aria-pressed="false"><svg><use href="#i-shield"/></svg>保护中心</button>
+        <button class="tab" data-tool="mcp" type="button" aria-pressed="false"><svg><use href="#i-plug"/></svg>MCP</button>
+      </nav>
+      <section data-panel="compute">
+        <div class="pane-head"><div><span class="eyebrow">算力来源 · EasyColab</span><h2>云端算力</h2></div><button id="refresh-cloud" class="icon-button" type="button" aria-label="查询云卡" title="查询云卡"><svg><use href="#i-refresh"/></svg></button></div>
+        <div class="current-card">
+          <span class="small-icon"><svg><use href="#i-cloud"/></svg></span>
+          <div><span>渲染连接</span><strong id="gpu-label">等待连接</strong></div>
+          <span class="dot"></span>
+        </div>
+        <div class="actions">
+          <button class="action accent" data-action="auto" type="button"><span class="action-icon"><svg><use href="#i-bolt"/></svg></span><span><strong>一键自动跑卡</strong><small>连接或启动云端 ComfyUI</small></span><svg class="tail"><use href="#i-arrow"/></svg></button>
+          <button class="action" data-action="apply-four" type="button"><span class="action-icon"><svg><use href="#i-layers"/></svg></span><span><strong>一键申请 4 张卡</strong><small>按 G4、H100、A100、L4 循环申请</small></span><svg class="tail"><use href="#i-chevron"/></svg></button>
+        </div>
+        <p id="compute-note" class="note" hidden aria-live="polite"></p>
+        <div class="rail-section">
+          <div class="section-title"><h3>云卡列表</h3><span id="cloud-count">待查询</span></div>
+          <ul class="cards" id="cloud-cards"><li class="muted">刷新查看账号下的云卡。</li></ul>
+        </div>
+        <details class="connections">
+          <summary>手动连接云端</summary>
+          <form id="connect-form">
+            <label>ComfyUI 云端地址<input id="cloud-url" type="url" placeholder="https://…" required autocomplete="off"></label>
+            <label>访问密码（已有记录可留空）<input id="cloud-access" type="password" autocomplete="off"></label>
+            <button class="button" type="submit">连接</button>
+          </form>
+          <button class="text-button" data-action="desktop" type="button">打开 EasyColab 部署</button>
+        </details>
+      </section>
+      <section data-panel="protection" hidden>
+        <div class="pane-head"><h2>算力卡保护中心</h2><svg class="pane-icon"><use href="#i-shield"/></svg></div>
+        <div class="setting"><div><strong>心跳保活</strong><p id="heartbeat-state">读取状态中</p></div><button id="heartbeat" class="button" data-action="heartbeat-start" type="button">开启</button></div>
+        <div class="setting"><div><strong>循环申请 4 张卡</strong><p id="allocator-state">读取状态中</p></div><button id="allocator" class="button" data-action="apply-four" type="button">启动</button></div>
+        <p class="note" id="protection-note" aria-live="polite" hidden></p>
+        <div class="rail-section release"><h3>释放云卡</h3><p>同时停止后台申请和保活。仅在确认云卡上的任务已结束后使用。</p><button id="release-open" class="button danger" type="button">释放全部云卡…</button></div>
+      </section>
+      <section data-panel="mcp" hidden>
+        <div class="pane-head"><div><span class="eyebrow">COMFYUI</span><h2>MCP Server</h2></div><svg class="pane-icon"><use href="#i-plug"/></svg></div>
+        <div class="setting"><div><strong>本机服务</strong><p id="mcp-state">待检查</p></div><button type="button" class="button" data-action="mcp-check">检查</button></div>
+        <div class="setting"><div><strong>画布同步</strong><p id="sync-state">等待画布</p></div><button type="button" id="read-graph" class="button" data-action="workflow-read">读取</button></div>
+        <p class="note" id="mcp-note" aria-live="polite" hidden></p>
+        <div class="rail-section"><h3>接入外部 Agent</h3><p>将本机启动命令填入 Agent 的 MCP 设置。</p><button id="copy-mcp" class="button" data-action="mcp-config" type="button">复制启动配置</button><textarea id="mcp-config" rows="4" readonly hidden aria-label="MCP 启动配置"></textarea></div>
+        <details id="mcp-tools-panel" class="connections" hidden><summary id="mcp-tools-title">可用工具</summary><ul id="mcp-tools" class="tool-list"></ul></details>
+      </section>
+    </aside>
+    <section id="tray" class="tray" aria-label="队列与成片" hidden>
+      <div class="tray-head"><h2 id="tray-title">运行队列</h2><button id="close-tray" class="text-button" type="button">收起</button></div>
+      <p id="queue-detail"></p>
+      <div id="tray-outputs" hidden><ul id="recent-outputs" class="outputs"></ul><button type="button" class="button" data-action="open-outputs"><svg><use href="#i-folder"/></svg>打开出片目录</button></div>
+    </section>
+    <footer class="bottom">
+      <span class="local-label"><span class="dot"></span>本机画布</span>
+      <button class="footer-tab" id="show-queue" type="button" aria-expanded="false"><svg><use href="#i-queue"/></svg>运行队列<span id="queue-count"></span></button>
+      <button class="footer-tab" id="show-outputs" type="button" aria-expanded="false"><svg><use href="#i-folder"/></svg>本机成片</button>
+      <span id="hint" class="footer-hint" aria-live="polite"></span>
+    </footer>
+  </main>
+  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title" aria-describedby="account-description">
+    <div class="account-dialog-head">
+      <span class="account-mark" aria-hidden="true"><svg><use href="#i-account"/></svg></span>
+      <button id="account-close" class="icon-button" type="button" aria-label="关闭登录页"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <h2 id="account-title">登录 Google Colab</h2>
+    <p id="account-description" class="account-description">登录后就能在工作台申请云卡、启动云端 ComfyUI。</p>
+    <p id="account-status" class="account-status" role="status" hidden></p>
+    <p id="account-error" class="account-error" role="alert" hidden></p>
+
+    <section id="account-sign-in" class="account-section">
+      <button id="auth-start" class="button run account-primary" type="button">打开 Google 授权页<svg aria-hidden="true"><use href="#i-external"/></svg></button>
+    </section>
+
+    <section id="account-authorization" class="account-section account-authorization" hidden>
+      <p id="auth-guide">在 Google 页面选择账号并确认授权，再把页面显示的授权码粘贴到下面。</p>
+      <a id="auth-link" class="account-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span id="auth-link-label">再次打开 Google 授权页</span><svg aria-hidden="true"><use href="#i-external"/></svg></a>
+      <form id="auth-code-form" method="dialog">
+        <label for="auth-code">Google 授权码</label>
+        <input id="auth-code" type="password" placeholder="粘贴授权码" maxlength="2048" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="auth-guide">
+        <div class="account-actions">
+          <button id="auth-restart" class="button quiet" type="button">重新授权</button>
+          <button id="auth-submit" class="button run" type="submit">确认登录</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="account-signed-in" class="account-section account-signed-in" hidden>
+      <div class="account-confirmation">
+        <svg aria-hidden="true"><use href="#i-check"/></svg>
+        <div><strong>已登录 Google Colab</strong><span id="account-display" hidden></span></div>
+      </div>
+      <button id="account-done" class="button run account-primary" type="button">返回工作台<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </section>
+  </dialog>
+  <dialog id="release-dialog">
+    <form method="dialog">
+      <h2>释放全部 EasyColab 云卡？</h2>
+      <p>这会停止后台申请和保活，并释放账号下的云卡。其他窗口里的渲染也可能中断。</p>
+      <div><button class="button" value="cancel" autofocus>取消</button><button class="button danger" value="confirm">确认释放</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

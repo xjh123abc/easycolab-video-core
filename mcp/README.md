@@ -2,7 +2,11 @@
 
 这个小服务让支持 MCP 的客户端读取和编辑你已经打开的 ComfyUI 画布。安装包里的丝滑画布提供接收端，这个文件夹提供给 MCP 客户端启动的服务端。来源是 [comfy-pilot 1.0.24](https://github.com/ConstantineB6/comfy-pilot)，保留 [MIT 许可证](LICENSE)。
 
-## 第一次怎么接
+## 在织帧工作台使用
+
+运行安装包的 `01-install.cmd` 和 `07-workbench.cmd`。连上云端 ComfyUI 后保持页面打开，到右侧 **MCP** 面板点 **检查**，再点 **复制启动配置**。把复制的内容贴到 MCP 客户端，就能连接当前织帧窗口。
+
+## 独立接入丝滑画布
 
 1. 解压安装包，运行 **`01-install.cmd`**。MCP Server 使用这一步装好的 Python 3.12。
 2. 用 **`04-client.cmd`** 打开 EasyColab，连上你的显卡并启动 ComfyUI，再用 **`02-canvas.cmd`** 打开本地画布。把想给助手看的工作流打开，留着这个画布页面。
